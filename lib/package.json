@@ -1,9 +1,12 @@
 {
   "name": "pg-transactional-outbox",
-  "version": "0.6.7",
+  "version": "0.7.0",
   "description": "A PostgreSQL based transactional outbox and inbox pattern implementation to support exactly once message processing (with at least once message delivery).",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "bin": {
     "pg-transactional-outbox": "dist/index.js"
   },
@@ -54,23 +57,24 @@
     "create:setup": "tsc && node ./dist/index.js"
   },
   "dependencies": {
-    "async-mutex": "^0.5.0",
-    "pg": "^8.16.3",
-    "pg-logical-replication": "^2.2.1",
-    "pino": "^10.0.0"
+    "async-mutex": "0.5.0",
+    "pg": "8.23.1",
+    "pg-logical-replication": "2.6.0",
+    "pino": "10.4.0"
   },
   "devDependencies": {
-    "@types/node": "^24.7.1",
-    "@types/pg": "^8.15.5",
-    "@types/rascal": "^10.2.1",
-    "@types/wtfnode": "^0.10.0",
-    "jest": "^30.2.0",
-    "prettier": "^3.6.2",
-    "rimraf": "^6.0.1",
-    "ts-jest": "^29.4.5",
-    "ts-node": "^10.9.2",
-    "tsc-watch": "^7.2.0",
-    "typescript": "5.9.3",
-    "wtfnode": "^0.10.1"
+    "@types/node": "26.6.11",
+    "@types/pg": "8.23.1",
+    "@types/rascal": "10.2.2",
+    "@types/wtfnode": "0.10.0",
+    "jest": "30.5.2",
+    "prettier": "3.10.2",
+    "rimraf": "6.1.4",
+    "ts-jest": "29.4.15",
+    "ts-node": "10.9.2",
+    "tsc-watch": "7.2.1",
+    "typescript": "6.0.3",
+    "wtfnode": "0.10.1",
+    "@types/jest": "30.0.0"
   }
 }

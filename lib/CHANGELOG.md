@@ -3,6 +3,28 @@
 All notable changes to the pg-transactional-outbox library will be documented in
 this file.
 
+## [0.7.0] - 2026-12-11
+
+### Breaking changes
+
+- Node.js 22 or newer is now required by the updated `pg-logical-replication`
+  dependency.
+
+### Changed
+
+- Updated library, example, and development dependencies to releases published
+  at least three days before the dependency update, including security fixes.
+- Updated the development toolchain to TypeScript 6, ESLint 10, and Prettier
+  3.10. Development and tests require Node.js 24.9 or newer.
+- Updated the RabbitMQ examples to Rascal 22, amqplib 2, and uuid 14.
+- Aligned VS Code formatting with the workspace Prettier installation.
+
+### Fixed
+
+- Stabilized timer-based unit tests and PostgreSQL integration tests by waiting
+  for database readiness and completed container restarts.
+- Preserved the original error as the cause of integration test retry timeouts.
+
 ## [0.6.7] - 2026-10-09
 
 Exported the `isPgSerializationError` to be able to reuse the functionality when

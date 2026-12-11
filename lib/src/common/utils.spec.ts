@@ -295,6 +295,14 @@ describe('Utils Unit Tests', () => {
   });
 
   describe('processPool', () => {
+    beforeEach(() => {
+      jest.useFakeTimers();
+    });
+
+    afterEach(() => {
+      jest.useRealTimers();
+    });
+
     it('should process the items in the pool and get fresh ones when the pool items are finished', async () => {
       const processingPool = new Set<Promise<void>>();
       let i = 1;
@@ -328,10 +336,17 @@ describe('Utils Unit Tests', () => {
         return 2;
       });
       const signal = { stopped: false };
-      processPool(processingPool, getNextBatch, getBatchSize, signal, 100);
-      await sleep(420); // wait until the actual items are started
+      const processing = processPool(
+        processingPool,
+        getNextBatch,
+        getBatchSize,
+        signal,
+        100,
+      );
+      await jest.advanceTimersByTimeAsync(420); // wait until the actual items are started
       signal.stopped = true;
-      await sleep(80); // wait until the last items are finished
+      await jest.advanceTimersByTimeAsync(80); // wait until the last items are finished
+      await processing;
 
       expect(getNextBatch).toHaveBeenCalledTimes(6);
       expect(getBatchSize).toHaveBeenCalledTimes(6);

@@ -4,7 +4,6 @@ import { Client, Pool } from 'pg';
 import {
   DatabaseClient,
   StoredTransactionalMessage,
-  TransactionalLogger,
   TransactionalMessage,
   executeTransaction,
   getDefaultLogger,
@@ -15,6 +14,7 @@ import {
 import {
   DockerComposeEnvironment,
   StartedDockerComposeEnvironment,
+  Wait,
 } from 'testcontainers';
 import { v4 as uuid } from 'uuid';
 import {
@@ -23,6 +23,7 @@ import {
   isDebugMode,
   retryCallback,
   setupReplicationTestDb,
+  sleep,
 } from './test-utils';
 
 if (isDebugMode()) {
@@ -72,22 +73,14 @@ const compareEntities = (
 
 const createInfraOutage = async (
   startedEnv: StartedDockerComposeEnvironment,
-  logger: TransactionalLogger,
 ) => {
-  try {
-    // Stop the environment and a bit later start the PG container again
-    await startedEnv.stop();
-  } catch (error) {
-    logger.error(error);
-  }
-  setTimeout(async () => {
-    try {
-      const postgresContainer = startedEnv.getContainer('postgres-resilience');
-      await postgresContainer.restart();
-    } catch (error) {
-      logger.error(error);
-    }
-  }, 3000);
+  // Start the listener during the outage, then await the complete restart before
+  // another test can stop this container again.
+  await startedEnv.stop();
+  const restarted = sleep(3000).then(() =>
+    startedEnv.getContainer('postgres-resilience').restart(),
+  );
+  return { restarted };
 };
 
 describe('Outbox and inbox resilience integration tests for replication', () => {
@@ -102,7 +95,7 @@ describe('Outbox and inbox resilience integration tests for replication', () => 
     dockerEnv = new DockerComposeEnvironment(
       resolve(__dirname, 'test-utils'),
       'docker-compose-resilience.yml',
-    );
+    ).withWaitStrategy('postgres-resilience', Wait.forHealthCheck());
     startedEnv = await dockerEnv.up();
 
     configs = getConfigs(60399);
@@ -161,7 +154,7 @@ describe('Outbox and inbox resilience integration tests for replication', () => 
     );
     // Stop the PostgreSQL docker container and restart it after a few seconds while
     // the outbox listener starts. The outbox listener will retry for a while
-    await createInfraOutage(startedEnv, logger);
+    const { restarted } = await createInfraOutage(startedEnv);
     // Start the listener - it should succeed after PG is up again
     const [shutdown] = initializeReplicationMessageListener(
       configs.outboxConfig,
@@ -175,6 +168,7 @@ describe('Outbox and inbox resilience integration tests for replication', () => 
     cleanup = shutdown;
 
     // Assert
+    await restarted;
     await retryCallback(
       async () => {
         if (sentMessages.length !== 2) {
@@ -235,7 +229,7 @@ describe('Outbox and inbox resilience integration tests for replication', () => 
     });
     // Stop the PostgreSQL docker container and restart it after a few seconds while
     // the inbox listener starts. The inbox listener will retry for a while
-    await createInfraOutage(startedEnv, logger);
+    const { restarted } = await createInfraOutage(startedEnv);
     // Start the listener - it should succeed after PG is up again
     const [shutdownInboxSrv] = initializeReplicationMessageListener(
       configs.inboxConfig,
@@ -259,6 +253,7 @@ describe('Outbox and inbox resilience integration tests for replication', () => 
     };
 
     // Assert
+    await restarted;
     await retryCallback(
       async () => {
         if (processedMessages.length !== 2) {
@@ -291,7 +286,8 @@ describe('Outbox and inbox resilience integration tests for replication', () => 
     };
 
     await ensureDbConnection();
-    await createInfraOutage(startedEnv, logger);
+    const { restarted } = await createInfraOutage(startedEnv);
+    await restarted;
     await retryCallback(ensureDbConnection, 10_000, 100);
   });
 });

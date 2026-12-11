@@ -46,8 +46,7 @@ const createMessageHandlerDict = (
 const selectMessageHandler = (
   message: StoredTransactionalMessage,
   handlerSelector:
-    | Record<string, TransactionalMessageHandler>
-    | GeneralMessageHandler,
+    Record<string, TransactionalMessageHandler> | GeneralMessageHandler,
 ): GeneralMessageHandler => {
   if (isGeneralMessageHandler(handlerSelector)) {
     return handlerSelector;
@@ -62,8 +61,7 @@ const getMessageHandlerKey = (
 
 function isGeneralMessageHandler(
   handlerSelector:
-    | Record<string, TransactionalMessageHandler>
-    | GeneralMessageHandler,
+    Record<string, TransactionalMessageHandler> | GeneralMessageHandler,
 ): handlerSelector is GeneralMessageHandler {
   return !!(handlerSelector as GeneralMessageHandler).handle;
 }

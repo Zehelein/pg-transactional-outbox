@@ -20,6 +20,7 @@ import {
 import {
   DockerComposeEnvironment,
   StartedDockerComposeEnvironment,
+  Wait,
 } from 'testcontainers';
 import { v4 as uuid } from 'uuid';
 import {
@@ -156,7 +157,7 @@ describe('Replication integration tests', () => {
     dockerEnv = new DockerComposeEnvironment(
       resolve(__dirname, 'test-utils'),
       'docker-compose-replication.yml',
-    );
+    ).withWaitStrategy('postgres-replication', Wait.forHealthCheck());
     startedEnv = await dockerEnv.up();
 
     const postgresContainer = startedEnv.getContainer('postgres-replication');

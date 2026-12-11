@@ -62,9 +62,7 @@ describe('defaultMessageRetryStrategy', () => {
       (serializationError.innerError as any).code = '40001';
       const retryStrategy = defaultMessageRetryStrategy(config);
       const src = source as
-        | 'message-handler'
-        | 'error-handler'
-        | 'error-handler-error';
+        'message-handler' | 'error-handler' | 'error-handler-error';
 
       expect(retryStrategy(message, serializationError, src)).toBe(true);
     },
@@ -87,9 +85,7 @@ describe('defaultMessageRetryStrategy', () => {
       (serializationError.innerError as any).code = '40001';
       const retryStrategy = defaultMessageRetryStrategy(config);
       const src = source as
-        | 'message-handler'
-        | 'error-handler'
-        | 'error-handler-error';
+        'message-handler' | 'error-handler' | 'error-handler-error';
 
       expect(retryStrategy(message, serializationError, src)).toBe(false);
     },

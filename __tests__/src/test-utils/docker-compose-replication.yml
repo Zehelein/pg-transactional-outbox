@@ -15,6 +15,11 @@ services:
       - postgres-data:/var/lib/postgresql/data
       - ./postgres.conf:/etc/postgresql/postgresql.conf
     command: postgres -c config_file=/etc/postgresql/postgresql.conf
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U postgres -d postgres']
+      interval: 1s
+      timeout: 1s
+      retries: 60
     restart: unless-stopped
 
 volumes:

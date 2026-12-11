@@ -6,10 +6,7 @@ import { createReplicationSegmentMutexConcurrencyController } from './create-seg
 import { createReplicationSemaphoreConcurrencyController } from './create-semaphore-concurrency-controller';
 
 export type ReplicationMultiConcurrencyType =
-  | 'mutex'
-  | 'semaphore'
-  | 'full-concurrency'
-  | 'segment-mutex';
+  'mutex' | 'semaphore' | 'full-concurrency' | 'segment-mutex';
 
 /**
  * Use different mutex controllers depending on the desired concurrency level

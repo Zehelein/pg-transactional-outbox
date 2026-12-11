@@ -1,22 +1,24 @@
 import eslint from '@eslint/js';
-import tseslint from 'typescript-eslint';
-import prettier from 'eslint-plugin-prettier/recommended';
 import jest from 'eslint-plugin-jest';
-import importPlugin from 'eslint-plugin-import';
+import prettier from 'eslint-plugin-prettier/recommended';
 import globals from 'globals';
+import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
   eslint.configs.recommended,
   ...tseslint.configs.recommended,
   prettier,
   {
-    ignores: ['**/dist/**', '**/node_modules/**', '**/*.js', '**/*.mjs', '**/*.cjs'],
+    ignores: [
+      '**/dist/**',
+      '**/node_modules/**',
+      '**/*.js',
+      '**/*.mjs',
+      '**/*.cjs',
+    ],
   },
   {
     files: ['**/*.ts', '**/*.tsx'],
-    plugins: {
-      import: importPlugin,
-    },
     languageOptions: {
       ecmaVersion: 2018,
       sourceType: 'module',
@@ -29,17 +31,6 @@ export default tseslint.config(
         project: './tsconfig.json',
       },
     },
-    settings: {
-      'import/parsers': {
-        '@typescript-eslint/parser': ['.ts'],
-      },
-      'import/resolver': {
-        typescript: {
-          alwaysTryTypes: true,
-          project: ['libs/*/tsconfig.json', 'services/*/**/tsconfig.json'],
-        },
-      },
-    },
     rules: {
       'prettier/prettier': 'error',
       '@typescript-eslint/ban-ts-comment': 'error',
@@ -47,7 +38,10 @@ export default tseslint.config(
       '@typescript-eslint/array-type': ['error', { default: 'array' }],
       'no-trailing-spaces': ['error', { ignoreComments: true }],
       'no-fallthrough': 'error',
-      '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_' }],
+      '@typescript-eslint/no-unused-vars': [
+        'warn',
+        { argsIgnorePattern: '^_' },
+      ],
       'spaced-comment': ['error', 'always'],
       '@typescript-eslint/no-explicit-any': 'warn',
       'no-console': 'warn',
@@ -57,7 +51,6 @@ export default tseslint.config(
       'require-await': 'warn',
       curly: ['warn', 'all'],
       eqeqeq: ['error', 'allow-null'],
-      'import/no-cycle': 'off', // TODO: Enabling this slows down VSCode ESLint plugin
     },
   },
   // Jest configuration for test files

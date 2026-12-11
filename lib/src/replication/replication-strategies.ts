@@ -26,5 +26,4 @@ export interface ReplicationStrategies {
 
 /** Optional strategies to provide custom logic for handling specific scenarios */
 export interface ReplicationMessageStrategies
-  extends ReplicationStrategies,
-    HandlerStrategies {}
+  extends ReplicationStrategies, HandlerStrategies {}

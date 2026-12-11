@@ -9,26 +9,26 @@
   "scripts": {
     "clean": "rimraf dist && rimraf tsconfig.tsbuildinfo",
     "build": "yarn clean && tsc",
-    "test": "jest",
-    "test-with-trace-warnings": "node --trace-warnings node_modules/.bin/jest --no-cache"
+    "test": "node --experimental-vm-modules ../node_modules/jest/bin/jest.js",
+    "test-with-trace-warnings": "node --experimental-vm-modules --trace-warnings ../node_modules/jest/bin/jest.js --no-cache"
   },
   "dependencies": {
-    "pg": "^8.16.3",
-    "pg-logical-replication": "^2.2.1",
-    "uuid": "^11.1.1"
+    "pg": "8.23.1",
+    "pg-logical-replication": "2.6.0",
+    "uuid": "14.0.3"
   },
   "devDependencies": {
-    "@types/jest": "^30.0.0",
-    "@types/node": "^24.7.1",
-    "@types/pg": "^8.15.5",
-    "jest": "^30.2.0",
-    "prettier": "^3.6.2",
-    "rimraf": "^6.0.1",
-    "testcontainers": "^11.7.1",
-    "ts-jest": "^29.4.5",
-    "ts-node": "^10.9.2",
-    "tsc-watch": "^7.2.0",
-    "typescript": "5.9.3",
-    "wtfnode": "^0.10.1"
+    "@types/jest": "30.0.0",
+    "@types/node": "26.6.11",
+    "@types/pg": "8.23.1",
+    "jest": "30.5.2",
+    "prettier": "3.10.2",
+    "rimraf": "6.1.4",
+    "testcontainers": "12.2.2",
+    "ts-jest": "29.4.15",
+    "ts-node": "10.9.2",
+    "tsc-watch": "7.2.1",
+    "typescript": "6.0.3",
+    "wtfnode": "0.10.1"
   }
 }

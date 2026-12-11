@@ -7,6 +7,8 @@ the receiving side, it ensures that a message is stored exactly once and that
 your handler marks the message only as done when your code finishes
 successfully.
 
+Requires Node.js 22 or newer.
+
 ![postgresql_outbox_pattern](https://user-images.githubusercontent.com/9946441/211221740-a10d3c0b-dfa9-4c4e-84fb-068f6e63aaac.jpeg)
 _Message delivery via the PostgreSQL-based transactional outbox pattern
 (generated with Midjourney)_

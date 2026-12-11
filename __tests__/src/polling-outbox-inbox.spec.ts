@@ -25,6 +25,7 @@ import {
 import {
   DockerComposeEnvironment,
   StartedDockerComposeEnvironment,
+  Wait,
 } from 'testcontainers';
 import { v4 as uuid } from 'uuid';
 import {
@@ -174,7 +175,7 @@ describe('Polling integration tests', () => {
     dockerEnv = new DockerComposeEnvironment(
       resolve(__dirname, 'test-utils'),
       'docker-compose-polling.yml',
-    );
+    ).withWaitStrategy('postgres-polling', Wait.forHealthCheck());
     startedEnv = await dockerEnv.up();
 
     const postgresContainer = startedEnv.getContainer('postgres-polling');

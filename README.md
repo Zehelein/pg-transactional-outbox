@@ -39,3 +39,25 @@ brokers like RabbitMQ.
 Currently, there is an example of how to implement the transactional outbox and
 inbox pattern when using RabbitMQ as the messaging broker. You can find more
 details in the [README.md](./examples/rabbitmq/README.md).
+
+## Development
+
+Use Node.js 24 (`nvm use`) and Yarn Classic. The development tooling requires
+Node.js 24.9 or newer, including Jest's support for the ESM-only `uuid` package.
+
+```sh
+yarn install --frozen-lockfile
+yarn lib
+yarn lint
+yarn test
+```
+
+Dependency versions are pinned to releases published at least 72 hours before
+2026-12-11 05:39:29 UTC. TypeScript remains on 6.0.3 because `ts-jest` and
+`typescript-eslint` do not yet support TypeScript 7 together. ESLint uses
+version 10; the unused import plugin was removed. Transitive resolutions retain
+compatible major versions where required by their callers.
+
+VS Code uses the workspace installation of Prettier and ESLint. After dependency
+updates, run `ESLint: Restart ESLint Server` (or reload the VS Code window) to
+clear versions that the extension may still have loaded.

@@ -48,7 +48,9 @@ export const retryCallback = async <T>(
       }
       // If the timeout is exceeded throw
       if (Date.now() - start > timeout) {
-        throw new Error(`Retry timeout of ${timeout}ms reached`);
+        throw new Error(`Retry timeout of ${timeout}ms reached`, {
+          cause: error,
+        });
       }
       // retry again after a delay
       await sleep(delay);
